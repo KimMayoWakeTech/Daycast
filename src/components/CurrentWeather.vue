@@ -8,38 +8,48 @@ defineProps({
 </script>
 
 <template>
-  <section class="rounded-lg border p-6">
-    <h2 class="text-2xl font-bold">
+  <section class="bg-white rounded-2xl border border-blush shadow-sm p-6">
+    <h2 class="text-2xl font-bold text-ink">
       {{ weather.location.name }}, {{ weather.location.region }}
     </h2>
 
-    <p>{{ weather.location.country }}</p>
+    <p class="text-dusky-blue">
+      {{ weather.location.country }}
+    </p>
 
-    <div class="flex items-center gap-4 my-4">
+    <div class="flex items-center gap-4 my-6">
       <img
         :src="'https:' + weather.current.condition.icon"
         alt=""
-        width="64"
-        height="64"
+        width="80"
+        height="80"
       />
 
-      <p class="text-4xl font-bold">
-        {{ Math.round(weather.current.temp_f) }}°F
-      </p>
+      <div>
+        <p class="text-6xl font-bold text-ink">
+          {{ Math.round(weather.current.temp_f) }}°F
+        </p>
+
+        <p class="text-lg text-dusky-blue mt-1">
+          {{ weather.current.condition.text }}
+        </p>
+      </div>
     </div>
 
-    <p class="text-lg">
-      {{ weather.current.condition.text }}
-    </p>
+    <div class="grid grid-cols-2 gap-4 mt-4">
+      <div class="bg-blush/40 rounded-xl p-4">
+        <p class="font-medium">High</p>
+        <p class="text-2xl font-bold">
+          {{ Math.round(weather.forecast.forecastday[0].day.maxtemp_f) }}°F
+        </p>
+      </div>
 
-    <div class="flex gap-6 mt-4">
-      <p>
-        High: {{ Math.round(weather.forecast.forecastday[0].day.maxtemp_f) }}°F
-      </p>
-
-      <p>
-        Low: {{ Math.round(weather.forecast.forecastday[0].day.mintemp_f) }}°F
-      </p>
+      <div class="bg-dusky-blue/10 rounded-xl p-4">
+        <p class="font-medium">Low</p>
+        <p class="text-2xl font-bold">
+          {{ Math.round(weather.forecast.forecastday[0].day.mintemp_f) }}°F
+        </p>
+      </div>
     </div>
   </section>
 </template>

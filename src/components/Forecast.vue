@@ -16,28 +16,28 @@ function formatDate(date) {
 </script>
 
 <template>
-  <section class="rounded-lg border p-6">
-    <h2 class="text-2xl font-bold mb-4">
+  <section class="bg-white rounded-2xl border border-blush shadow-sm p-6">
+    <h2 class="text-2xl font-bold text-ink mb-2">
       3 Day Forecast
     </h2>
 
-    <p class="mb-4">
+    <p class="text-dusky-blue mb-6">
       Three-day weather forecast for {{ weather.location.name }}.
     </p>
 
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto rounded-xl">
       <table class="w-full text-left">
         <caption class="sr-only">
-          Three-day weather forecast with conditions and daily high
-          and low temperatures
+          Three-day weather forecast with conditions and daily
+          high and low temperatures
         </caption>
 
-        <thead>
-          <tr class="border-b">
-            <th scope="col" class="p-3">Date</th>
-            <th scope="col" class="p-3">Conditions</th>
-            <th scope="col" class="p-3">High</th>
-            <th scope="col" class="p-3">Low</th>
+        <thead class="bg-dusky-blue text-white">
+          <tr>
+            <th scope="col" class="p-4">Date</th>
+            <th scope="col" class="p-4">Conditions</th>
+            <th scope="col" class="p-4">High</th>
+            <th scope="col" class="p-4">Low</th>
           </tr>
         </thead>
 
@@ -45,13 +45,13 @@ function formatDate(date) {
           <tr
             v-for="day in weather.forecast.forecastday"
             :key="day.date"
-            class="border-b"
+            class="odd:bg-cream even:bg-white border-b border-blush"
           >
-            <th scope="row" class="p-3">
+            <th scope="row" class="p-4 font-medium">
               {{ formatDate(day.date) }}
             </th>
 
-            <td class="p-3">
+            <td class="p-4">
               <div class="flex items-center gap-2">
                 <img
                   :src="'https:' + day.day.condition.icon"
@@ -63,11 +63,11 @@ function formatDate(date) {
               </div>
             </td>
 
-            <td class="p-3">
+            <td class="p-4 font-semibold">
               {{ Math.round(day.day.maxtemp_f) }}°F
             </td>
 
-            <td class="p-3">
+            <td class="p-4 font-semibold text-dusky-blue">
               {{ Math.round(day.day.mintemp_f) }}°F
             </td>
           </tr>

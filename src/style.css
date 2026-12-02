@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@theme {
+  --color-peach: #F4A261;
+  --color-coral: #E76F51;
+  --color-blush: #F7C6B5;
+  --color-dusky-blue: #536B88;
+  --color-cream: #FFF8F2;
+  --color-ink: #243447;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+a,
+input {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-dusky-blue);
+  outline-offset: 3px;
+}
