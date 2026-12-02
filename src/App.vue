@@ -1,12 +1,46 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { getWeather } from './services/weatherService.js'
 import SearchBar from './components/SearchBar.vue'
+import SavedLocations from './components/SavedLocations.vue'
 
 
 const weather = ref(null)
 const error = ref('')
 const loading = ref(false)
+
+const savedLocations = ref(
+  JSON.parse(localStorage.getItem('daycast-locations') || '[]')
+)
+
+watch(savedLocations, (locations) => {
+  localStorage.setItem('daycast-locations', JSON.stringify(locations))
+}, { deep: true })
+
+function saveLocation() {
+  if (!weather.value) return
+
+  const location = weather.value.location
+  const id = `${location.lat},${location.lon}`
+
+  if (savedLocations.value.some(saved => saved.id === id)) {
+    return
+  }
+
+  savedLocations.value.push({
+    id: id,
+    name: [location.name, location.region, location.country]
+      .filter(Boolean)
+      .join(', '),
+    query: id
+  })
+}
+
+function removeLocation(id) {
+  savedLocations.value = savedLocations.value.filter(
+    location => location.id !== id
+  )
+}
 
 async function searchWeather(location) {
   loading.value = true
@@ -55,5 +89,12 @@ onMounted(() => {
     </p>
 
     <RouterView v-else-if="weather" :weather="weather" />
+    <SavedLocations
+      v-if="weather && !loading && !error && $route.name === 'current'"
+      :locations="savedLocations"
+      @save="saveLocation"
+      @select="searchWeather"
+      @remove="removeLocation"
+    />
   </main>
 </template>
