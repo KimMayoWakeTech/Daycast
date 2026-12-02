@@ -3,6 +3,7 @@ import { ref, onMounted, watch } from 'vue'
 import { getWeather } from './services/weatherService.js'
 import SearchBar from './components/SearchBar.vue'
 import SavedLocations from './components/SavedLocations.vue'
+import WeatherBackground from './components/WeatherBackground.vue'
 
 
 const weather = ref(null)
@@ -61,7 +62,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="p-6">
+  <WeatherBackground :weather="weather">
+    <main class="max-w-5xl mx-auto p-6 bg-white/90 min-h-screen">
     <h1 class="text-3xl font-bold">Daycast</h1>
     <p>Know your day.</p>
 
@@ -96,5 +98,6 @@ onMounted(() => {
       @select="searchWeather"
       @remove="removeLocation"
     />
-  </main>
+    </main>
+  </WeatherBackground>
 </template>
