@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { getWeather } from './services/weatherService.js'
 import SearchBar from './components/SearchBar.vue'
-import CurrentWeather from './components/CurrentWeather.vue'
+
 
 const weather = ref(null)
 const error = ref('')
@@ -32,6 +32,15 @@ onMounted(() => {
     <p>Know your day.</p>
 
     <SearchBar @search="searchWeather" />
+    <nav aria-label="Weather navigation" class="flex flex-wrap gap-4 my-4">
+      <RouterLink to="/" class="text-blue-600 underline">
+        Current Weather
+      </RouterLink>
+
+      <RouterLink to="/hourly" class="text-blue-600 underline">
+        Hourly
+      </RouterLink>
+    </nav>
 
     <p v-if="loading" role="status">
       Loading weather data...
@@ -41,6 +50,6 @@ onMounted(() => {
       {{ error }}
     </p>
 
-    <CurrentWeather v-else-if="weather" :weather="weather" />
+    <RouterView v-else-if="weather" :weather="weather" />
   </main>
 </template>
