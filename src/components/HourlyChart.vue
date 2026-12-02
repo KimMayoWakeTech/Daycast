@@ -84,12 +84,12 @@ const chartOptions = {
 </script>
 
 <template>
-  <section class="rounded-lg border p-6">
-    <h2 class="text-2xl font-bold mb-4">
+  <section class="bg-white rounded-2xl border border-blush shadow-sm p-6">
+    <h2 class="text-2xl font-bold text-ink mb-2">
       Hourly Forecast
     </h2>
 
-    <p class="mb-4">
+    <p class="text-dusky-blue mb-6">
       Hourly temperature and rainfall for
       {{ weather.location.name }}.
     </p>
@@ -102,5 +102,40 @@ const chartOptions = {
         role="img"
       />
     </div>
+    <details class="mt-6">
+      <summary class="cursor-pointer font-medium text-dusky-blue">
+        View hourly forecast data
+      </summary>
+
+      <div class="overflow-x-auto mt-4 rounded-xl">
+        <table class="w-full text-left">
+          <caption class="sr-only">
+            Hourly temperature and rainfall forecast data
+          </caption>
+
+          <thead class="bg-dusky-blue text-white">
+            <tr>
+              <th scope="col" class="p-3">Time</th>
+              <th scope="col" class="p-3">Temperature (°F)</th>
+              <th scope="col" class="p-3">Rainfall (in)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr
+              v-for="hour in hourlyData"
+              :key="hour.time"
+              class="odd:bg-cream even:bg-white border-b border-blush"
+            >
+              <th scope="row" class="p-3 font-medium">
+                {{ hour.time.slice(-5) }}
+              </th>
+              <td class="p-3">{{ hour.temp_f }}</td>
+              <td class="p-3">{{ hour.precip_in }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
   </section>
 </template>
