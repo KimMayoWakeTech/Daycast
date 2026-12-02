@@ -1,6 +1,7 @@
 # Daycast
 
 **Know your day.**
+**Live Application:** [Daycast](https://kimmayowaketech.github.io/Daycast/)
 
 Daycast is a responsive weather application that provides current weather conditions, hourly weather data, and three-day forecasts for locations worldwide.
 
