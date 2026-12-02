@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import CurrentWeather from '../components/CurrentWeather.vue'
 import HourlyChart from '../components/HourlyChart.vue'
+import Forecast from '../components/Forecast.vue'
 
 const routes = [
   {
@@ -12,6 +13,11 @@ const routes = [
     path: '/hourly',
     name: 'hourly',
     component: HourlyChart
+  },
+  {
+    path: '/forecast',
+    name: 'forecast',
+    component: Forecast
   }
 ]
 
