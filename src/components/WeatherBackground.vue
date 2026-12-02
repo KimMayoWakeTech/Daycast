@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
-import clearWeather from '../assets/clear-weather.jpg'
-import rainyWeather from '../assets/rainy-weather.jpg'
+import clearWeather from '../assets/sunny-weather.webp'
+import rainyWeather from '../assets/rainy-weather.webp'
 
 const props = defineProps({
   weather: {
