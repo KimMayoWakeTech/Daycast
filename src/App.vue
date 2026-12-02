@@ -40,6 +40,10 @@ onMounted(() => {
       <RouterLink to="/hourly" class="text-blue-600 underline">
         Hourly
       </RouterLink>
+
+      <RouterLink to="/forecast" class="text-blue-600 underline">
+        3 Day Forecast
+      </RouterLink>
     </nav>
 
     <p v-if="loading" role="status">
